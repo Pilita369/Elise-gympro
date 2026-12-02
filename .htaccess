@@ -1,0 +1,11 @@
+# Configuración de Eliseo Gym en Hostinger
+RewriteEngine On
+RewriteBase /
+
+# Links viejos con /eliseogym/ redirigen a la raíz
+RewriteRule ^eliseogym/?(.*)$ /$1 [R=301,L]
+
+# Las rutas de la app (React) caen en index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
